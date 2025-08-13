@@ -9,15 +9,19 @@ public class Main {
         System.out.println("Welcome to Employee Wage Computation Program");
         int employeeType = evaluateEmployeeType();
         int salary;
-        if (employeeType == IS_FULL_TIME) {
-            System.out.println("Full time Employee");
-            salary = calculateDailyWage(FULL_DAY_HOURS, WAGE_PER_HOUR);
-        } else if (employeeType == IS_PART_TIME) {
-            System.out.println("Part time Employee");
-            salary = calculateDailyWage(PART_TIME_HOURS, WAGE_PER_HOUR);
-        } else {
-            System.out.println("Employee is Absent");
-            salary = 0;
+        switch (employeeType) {
+            case IS_FULL_TIME -> {
+                System.out.println("Full time Employee");
+                salary = calculateDailyWage(FULL_DAY_HOURS, WAGE_PER_HOUR);
+            }
+            case IS_PART_TIME -> {
+                System.out.println("Part time Employee");
+                salary = calculateDailyWage(PART_TIME_HOURS, WAGE_PER_HOUR);
+            }
+            default -> {
+                System.out.println("Employee is Absent");
+                salary = 0;
+            }
         }
         System.out.println("Salary : " + salary);
     }
