@@ -4,26 +4,25 @@ public class Main {
     static final int PART_TIME_HOURS = 4;
     static final int IS_FULL_TIME = 2;
     static final int IS_PART_TIME = 1;
+    static final int WORKING_DAYS_PER_MONTH = 20;
 
     public static void main(String[] args) {
-        System.out.println("Welcome to Employee Wage Computation Program");
-        int employeeType = evaluateEmployeeType();
-        int salary;
-        switch (employeeType) {
-            case IS_FULL_TIME -> {
-                System.out.println("Full time Employee");
-                salary = calculateDailyWage(FULL_DAY_HOURS, WAGE_PER_HOUR);
-            }
-            case IS_PART_TIME -> {
-                System.out.println("Part time Employee");
-                salary = calculateDailyWage(PART_TIME_HOURS, WAGE_PER_HOUR);
-            }
-            default -> {
-                System.out.println("Employee is Absent");
-                salary = 0;
+        int totalSalary = 0;
+        for (int i = 1; i <= WORKING_DAYS_PER_MONTH; i++) {
+            int employeeType = evaluateEmployeeType();
+            switch (employeeType) {
+                case IS_FULL_TIME -> {
+                    totalSalary = totalSalary + calculateDailyWage(FULL_DAY_HOURS, WAGE_PER_HOUR);
+                }
+                case IS_PART_TIME -> {
+                    totalSalary = totalSalary + calculateDailyWage(PART_TIME_HOURS, WAGE_PER_HOUR);
+                }
+                default -> {
+                    System.out.println("Day " + i + " : Employee absent");
+                }
             }
         }
-        System.out.println("Salary : " + salary);
+        System.out.println("Total Salary for Month: " + totalSalary);
     }
 
     static int evaluateEmployeeType() {
